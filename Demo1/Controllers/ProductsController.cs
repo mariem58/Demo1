@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Demo1.Controllers
 {
+    [Route("/Test/[action]")]
     public class ProductsController : Controller
     {
 
@@ -13,6 +14,19 @@ namespace Demo1.Controllers
             //return result;
             return View();
             //return RedirectToRoute("Members");
+        }
+
+        //baseurl/json
+        //[HttpGet("json")]
+        public JsonResult GetJsonData()
+        {
+            var products = new List<Product>()
+            {
+                new Product { Id = 1, name = "LapTop" },
+                new Product { Id = 2, name = "PC" },
+                new Product { Id = 3, name = "AC" },
+            };
+            return Json(products);
         }
 
         public JsonResult GetProducts()
