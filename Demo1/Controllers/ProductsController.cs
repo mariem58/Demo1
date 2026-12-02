@@ -3,10 +3,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Demo1.Controllers
 {
-    [Route("/Test/[action]")]
+    //[Route("/Test/[action]")]
     public class ProductsController : Controller
     {
-
+        public IActionResult Search([FromRoute (Name ="id")] int code, [FromQuery(Name ="ID2")] int otherId)
+        {
+            return View();
+        }
         //Baseurl/Products/Index
         public ViewResult Index()
         {
